@@ -42,7 +42,15 @@
   .lang-btn:hover{border-color:var(--green);color:var(--green);background:var(--green-glow)}
   .lang-btn .lf{font-size:13px}
   .lang-btn .lc{font-weight:600;letter-spacing:.06em}
-
+  /* CV BUTTON */
+  .cv-btn{display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border2);border-radius:var(--radius);padding:4px 10px;cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--text-dim);text-decoration:none;transition:all .2s;white-space:nowrap}
+  .cv-btn:hover{border-color:var(--green);color:var(--green);background:var(--green-glow);box-shadow:0 0 8px var(--green-glow)}
+  .cv-btn .cv-icon{font-size:12px;color:var(--green)}
+  .cv-btn .cv-text{font-weight:600;letter-spacing:.03em}
+  /* TERMINAL CV BTN */
+  .terminal-cv-btn{display:inline-flex;align-items:center;gap:8px;background:rgba(57,211,83,0.06);border:1px dashed var(--green-dim);border-radius:var(--radius);padding:4px 12px;margin:4px 0;color:var(--green);text-decoration:none;font-weight:500;font-size:12px;transition:all .2s}
+  .terminal-cv-btn:hover{background:var(--green-glow);border-style:solid;border-color:var(--green);box-shadow:0 0 10px rgba(57,211,83,0.15);transform:translateY(-1px)}
+  .terminal-cv-btn .download-icon{font-size:13px}
   main{padding-top:52px}
   section{max-width:860px;margin:0 auto;padding:5rem 2rem}
 
@@ -65,7 +73,7 @@
   @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
   .t-line.d1{animation-delay:.3s}.t-line.d2{animation-delay:.8s}.t-line.d3{animation-delay:1.3s}.t-line.d4{animation-delay:1.8s}
   .t-line.d5{animation-delay:2.2s}.t-line.d6{animation-delay:2.6s}.t-line.d7{animation-delay:3s}.t-line.d8{animation-delay:3.3s}
-  .t-line.d9{animation-delay:3.6s}.t-line.d10{animation-delay:3.9s}.t-line.d11{animation-delay:4.2s}.t-line.d12{animation-delay:4.5s}
+  .t-line.d9{animation-delay:3.6s}.t-line.d10{animation-delay:3.9s}.t-line.d11{animation-delay:4.2s}.t-line.d12{animation-delay:4.5s}.t-line.d13{animation-delay:4.8s}.t-line.d14{animation-delay:5.1s}
   .ps1{color:var(--green);white-space:nowrap}.ps1 .at{color:var(--text-dim)}.ps1 .path{color:var(--cyan)}
   .t-cmd{color:var(--text)}.t-out{color:var(--text-dim);padding-left:2px}
   .t-name{font-size:28px;font-weight:700;color:var(--green);letter-spacing:-.02em;line-height:1.2}
@@ -151,6 +159,7 @@
     .project-header{flex-direction:column}
     .t-name{font-size:22px}
     .exp-top{flex-direction:column;gap:4px}
+    .nav-status span{display:none}
   }
 </style>
 </head>
@@ -174,6 +183,10 @@
       <div class="status-dot"></div>
       <span data-i18n="nav.status"></span>
     </div>
+    <a href="Antonio_Cortez_CV_2026_ES.pdf" download="Antonio_Cortez_CV_2026_ES.pdf" class="cv-btn" id="cvBtn">
+      <span class="cv-icon">📥</span>
+      <span class="cv-text" data-i18n="nav.cv"></span>
+    </a>
     <button class="lang-btn" id="langBtn" onclick="toggleLang()">
       <span class="lf" id="lf"></span>
       <span class="lc" id="lc"></span>
@@ -482,10 +495,13 @@ const T = {
   en: {
     "nav.about":"about","nav.projects":"projects","nav.experience":"experience","nav.skills":"skills","nav.contact":"contact",
     "nav.status":"available · remote",
+    "nav.cv":"download cv",
     "hero.title":"Fullstack Developer · Semisenior",
     "hero.location":"📍 Venezuela · Open to remote work globally",
     "hero.stat1":"4 years of Fullstack development experience",
     "hero.stat2":"500+ users impacted · 30% reduction in operational time",
+    "hero.cv.ready":">> CV prepared successfully. Click below to download:",
+    "hero.cv.btn":"Antonio_Cortez_CV_2026_EN.pdf",
     "about.comment":"# professional profile",
     "about.role":'"Fullstack Developer Semisenior"',
     "about.years":"// years",
@@ -536,10 +552,13 @@ const T = {
   es: {
     "nav.about":"sobre mí","nav.projects":"proyectos","nav.experience":"experiencia","nav.skills":"habilidades","nav.contact":"contacto",
     "nav.status":"disponible · remoto",
+    "nav.cv":"descargar cv",
     "hero.title":"Desarrollador Fullstack · Semisenior",
     "hero.location":"📍 Venezuela · Disponible para trabajo remoto global",
     "hero.stat1":"4 años de experiencia en desarrollo Fullstack",
     "hero.stat2":"500+ usuarios impactados · 30% reducción en tiempos operativos",
+    "hero.cv.ready":">> CV preparado con éxito. Haz clic abajo para descargar:",
+    "hero.cv.btn":"Antonio_Cortez_CV_2026_ES.pdf",
     "about.comment":"# perfil profesional",
     "about.role":'"Desarrollador Fullstack Semisenior"',
     "about.years":"// años",
@@ -601,6 +620,20 @@ function applyLang(l) {
   document.documentElement.lang = l;
   document.getElementById('lf').textContent = l === 'en' ? '🇬🇧' : '🇪🇸';
   document.getElementById('lc').textContent  = l === 'en' ? 'EN' : 'ES';
+
+  // Dynamically set active CV PDF download file path
+  const cvFile = l === 'en' ? 'Antonio_Cortez_CV_2026_EN.pdf' : 'Antonio_Cortez_CV_2026_ES.pdf';
+  const cvBtn = document.getElementById('cvBtn');
+  if (cvBtn) {
+    cvBtn.setAttribute('href', cvFile);
+    cvBtn.setAttribute('download', cvFile);
+  }
+  const termCvBtn = document.querySelector('.terminal-cv-btn');
+  if (termCvBtn) {
+    termCvBtn.setAttribute('href', cvFile);
+    termCvBtn.setAttribute('download', cvFile);
+  }
+
   // update title tag for SEO
   document.title = l === 'en'
     ? 'Antonio Cortez — Fullstack Developer'
