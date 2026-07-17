@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Antonio Cortez — Fullstack Developer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -100,6 +101,7 @@
   .project-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:border-color .2s,transform .2s;position:relative;overflow:hidden}
   .project-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;opacity:.7}
   .project-card.p-green::before{background:var(--green)}.project-card.p-amber::before{background:var(--amber)}.project-card.p-cyan::before{background:var(--cyan)}
+  .project-card.p-purple::before { background: var(--purple); }.metric-val.purple { color: var(--purple); }
   .project-card:hover{border-color:var(--border2);transform:translateX(3px)}
   .project-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.75rem;gap:1rem}
   .project-num{color:var(--text-muted);font-size:11px;margin-bottom:4px}
@@ -165,517 +167,708 @@
 </head>
 <body>
 
-<nav>
+  <nav>
     <div class="nav-logo">
-            <a href="#hero">
-            antonio<span>@</span>dev<span>:~$</span>
+      <a href="#hero">
+        antonio<span>@</span>dev<span>:~$</span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about" data-i18n="nav.about"></a></li>
+      <li><a href="#projects" data-i18n="nav.projects"></a></li>
+      <li><a href="#achievements" data-i18n="nav.achievements"></a></li>
+      <li><a href="#experience" data-i18n="nav.experience"></a></li>
+      <li><a href="#skills" data-i18n="nav.skills"></a></li>
+      <li><a href="#contact" data-i18n="nav.contact"></a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="nav-status">
+        <div class="status-dot"></div>
+        <span data-i18n="nav.status"></span>
+      </div>
+      <a href="Antonio_Cortez_CV_2026_ES.pdf" download="Antonio_Cortez_CV_2026_ES.pdf" class="cv-btn" id="cvBtn">
+        <span class="cv-icon">📥</span>
+        <span class="cv-text" data-i18n="nav.cv"></span>
+      </a>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">
+        <span class="lf" id="lf"></span>
+        <span class="lc" id="lc"></span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <section id="hero" style="padding:0 2rem;">
+      <div class="hero-inner">
+        <div class="terminal-window">
+          <div class="terminal-bar">
+            <div class="dot r"></div>
+            <div class="dot y"></div>
+            <div class="dot g"></div>
+            <div class="terminal-title">antonio@dev: ~/portfolio</div>
+          </div>
+          <div class="terminal-body">
+            <div class="t-line d1">
+              <span class="ps1">antonio<span class="at">@</span>dev<span class="at">:</span><span
+                  class="path">~</span>$</span>
+              <span class="t-cmd">whoami --verbose</span>
+            </div>
+            <div class="t-line d2"><span class="t-out t-name">Antonio Cortez</span></div>
+            <div class="t-line d3"><span class="t-out t-title" data-i18n="hero.title"></span></div>
+            <div class="t-line d4"><span class="t-out" style="color:var(--text-muted)" data-i18n="hero.location"></span>
+            </div>
+            <div class="t-line d5">
+              <div class="t-blank"></div>
+            </div>
+            <div class="t-line d6">
+              <span class="ps1">antonio<span class="at">@</span>dev<span class="at">:</span><span
+                  class="path">~</span>$</span>
+              <span class="t-cmd">cat ./stack.json</span>
+            </div>
+            <div class="t-line d7">
+              <div class="tag-row">
+                <span class="tag green">NestJS</span><span class="tag green">Laravel</span><span
+                  class="tag green">Django</span>
+                <span class="tag amber">PostgreSQL</span><span class="tag amber">AWS</span>
+                <span class="tag cyan">Python</span><span class="tag cyan">Selenium</span>
+                <span class="tag purple">ReactJS</span><span class="tag purple">Next.js</span><span
+                  class="tag purple">TypeScript</span>
+              </div>
+            </div>
+            <div class="t-line d8">
+              <div class="t-blank"></div>
+            </div>
+            <div class="t-line d9">
+              <span class="ps1">antonio<span class="at">@</span>dev<span class="at">:</span><span
+                  class="path">~</span>$</span>
+              <span class="t-cmd">git log --oneline --stat</span>
+            </div>
+            <div class="t-line d10"><span class="t-out" style="color:var(--text-muted)" data-i18n="hero.stat1"></span>
+            </div>
+            <div class="t-line d11"><span class="t-out" style="color:var(--text-muted)" data-i18n="hero.stat2"></span>
+            </div>
+            <div class="t-line d12">
+              <span class="ps1">antonio<span class="at">@</span>dev<span class="at">:</span><span
+                  class="path">~</span>$</span>
+              <span class="cursor-blink"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="cmd-header">
+        <span class="prompt">$</span>
+        <span class="cmd-text">cat ./about.json</span>
+        <span class="cmd-comment" data-i18n="about.comment"></span>
+      </div>
+      <div class="about-grid">
+        <div class="code-block">
+          <div><span class="brace">{</span></div>
+          <div class="i"><span class="key">"name"</span><span class="brace">: </span><span class="str">"Antonio
+              Cortez"</span><span class="brace">,</span></div>
+          <div class="i"><span class="key">"role"</span><span class="brace">: </span><span class="str"
+              data-i18n="about.role"></span><span class="brace">,</span></div>
+          <div class="i"><span class="key">"experience"</span><span class="brace">: </span><span
+              class="num">4</span><span class="brace">, </span><span class="cmt" data-i18n="about.years"></span></div>
+          <div class="i"><span class="key">"location"</span><span class="brace">: </span><span class="str"
+              data-i18n="about.location"></span><span class="brace">,</span></div>
+          <div class="i"><span class="key">"languages"</span><span class="brace">: [</span></div>
+          <div class="ii"><span class="str" data-i18n="about.lang1"></span><span class="brace">,</span></div>
+          <div class="ii"><span class="str">"English B2"</span></div>
+          <div class="i"><span class="brace">],</span></div>
+          <div class="i"><span class="key">"available"</span><span class="brace">: </span><span class="kw">true</span>
+          </div>
+          <div><span class="brace">}</span></div>
+        </div>
+        <div class="code-block">
+          <div><span class="cmt" data-i18n="about.specialties"></span></div>
+          <div class="i"><span class="fn">backend_architecture</span><span class="brace">()</span></div>
+          <div class="i"><span class="fn">api_integration</span><span class="brace">(</span><span
+              class="str">"RESTful"</span><span class="brace">)</span></div>
+          <div class="i"><span class="fn">process_automation</span><span class="brace">()</span></div>
+          <div class="i"><span class="fn">db_optimization</span><span class="brace">(</span><span
+              class="str">"PostgreSQL"</span><span class="brace">)</span></div>
+          <div class="i"><span class="fn">messaging_bots</span><span class="brace">()</span></div>
+          <div style="height:10px"></div>
+          <div><span class="cmt" data-i18n="about.methodologies"></span></div>
+          <div class="i"><span class="fn">scrum</span><span class="brace">(</span><span
+              class="str">"certified"</span><span class="brace">)</span></div>
+          <div class="i"><span class="fn">distributed_teams</span><span class="brace">()</span></div>
+          <div class="i"><span class="fn">ci_cd_workflows</span><span class="brace">()</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="cmd-header">
+        <span class="prompt">$</span>
+        <span class="cmd-text">ls -la ./projects/</span>
+        <span class="cmd-comment" data-i18n="projects.comment"></span>
+      </div>
+      <div class="projects-list">
+        <div class="project-card p-purple">
+          <div class="project-header">
+            <div>
+              <div class="project-num">01 / Personal</div>
+              <div class="project-name" data-i18n="p4.name"></div>
+              <div class="project-company" data-i18n="p4.sub"></div>
+            </div>
+            <div class="project-metric">
+              <div class="metric-val purple">∞</div>
+              <div class="metric-lbl" data-i18n="p4.metric"></div>
+            </div>
+          </div>
+          <p class="project-desc" data-i18n="p4.desc"></p>
+          <div class="project-stack">
+            <span class="stack-item">React</span>
+            <span class="stack-item">Recharts</span>
+            <span class="stack-item">Zustand</span>
+            <span class="stack-item">Tailwind CSS</span>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap;">
+            <a href="https://financial-dashboard-sandy-five.vercel.app/" target="_blank" rel="noopener"
+              style="font-size:11px;color:var(--purple);border:1px solid rgba(195,166,255,0.25);background:rgba(195,166,255,0.07);padding:4px 12px;border-radius:4px;text-decoration:none;font-family:var(--mono);transition:all .2s"
+              onmouseover="this.style.background='rgba(195,166,255,0.15)'"
+              onmouseout="this.style.background='rgba(195,166,255,0.07)'">
+              ↗ <span data-i18n="p4.live"></span>
+            </a>
+            <a href="https://github.com/Coxxio/financial-dashboard" target="_blank" rel="noopener"
+              style="font-size:11px;color:var(--text-dim);border:1px solid var(--border);background:var(--bg3);padding:4px 12px;border-radius:4px;text-decoration:none;font-family:var(--mono);transition:all .2s"
+              onmouseover="this.style.color='var(--green)';this.style.borderColor='var(--green)'"
+              onmouseout="this.style.color='var(--text-dim)';this.style.borderColor='var(--border)'">
+              ⌥ GitHub
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Achievements --->
+    <section id="achievements">
+      <div class="cmd-header">
+        <span class="prompt">$</span>
+        <span class="cmd-text">ls -la ./achievements/</span>
+        <span class="cmd-comment" data-i18n="achievements.comment"></span>
+      </div>
+      <div class="projects-list">
+    
+        <div class="project-card p-green">
+          <div class="project-header">
+            <div>
+              <div class="project-num">01 / Wingsoft</div>
+              <div class="project-name" data-i18n="p1.name"></div>
+              <div class="project-company" data-i18n="p1.sub"></div>
+            </div>
+            <div class="project-metric">
+              <div class="metric-val green">500+</div>
+              <div class="metric-lbl" data-i18n="p1.metric"></div>
+            </div>
+          </div>
+          <p class="project-desc" data-i18n="p1.desc"></p>
+          <div class="project-stack">
+            <span class="stack-item">NextJS</span><span class="stack-item">ReactJS</span><span
+              class="stack-item">Chart.js</span><span class="stack-item">PostgreSQL</span><span
+              class="stack-item">TypeScript</span>
+          </div>
+        </div>
+    
+        <div class="project-card p-amber">
+          <div class="project-header">
+            <div>
+              <div class="project-num">02 / Celucenter</div>
+              <div class="project-name" data-i18n="p2.name"></div>
+              <div class="project-company" data-i18n="p2.sub"></div>
+            </div>
+            <div class="project-metric">
+              <div class="metric-val amber">10K+</div>
+              <div class="metric-lbl" data-i18n="p2.metric"></div>
+            </div>
+          </div>
+          <p class="project-desc" data-i18n="p2.desc"></p>
+          <div class="project-stack">
+            <span class="stack-item">Python</span><span class="stack-item">Selenium</span><span
+              class="stack-item">AWS</span><span class="stack-item">PostgreSQL</span><span class="stack-item">Bots</span>
+          </div>
+        </div>
+    
+        <div class="project-card p-cyan">
+          <div class="project-header">
+            <div>
+              <div class="project-num">03 / Celucenter</div>
+              <div class="project-name" data-i18n="p3.name"></div>
+              <div class="project-company" data-i18n="p3.sub"></div>
+            </div>
+            <div class="project-metric">
+              <div class="metric-val cyan">-30%</div>
+              <div class="metric-lbl" data-i18n="p3.metric"></div>
+            </div>
+          </div>
+          <p class="project-desc" data-i18n="p3.desc"></p>
+          <div class="project-stack">
+            <span class="stack-item">Python</span><span class="stack-item">RESTful APIs</span><span
+              class="stack-item">PostgreSQL</span><span class="stack-item">SCRUM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="cmd-header">
+        <span class="prompt">$</span>
+        <span class="cmd-text">git log --reverse ./career</span>
+        <span class="cmd-comment" data-i18n="exp.comment"></span>
+      </div>
+      <div class="timeline">
+
+        <div class="exp-item">
+          <div class="exp-dot"></div>
+          <div class="exp-content">
+            <div class="exp-top">
+              <div>
+                <div class="exp-company">Celucenter</div>
+                <div class="exp-role" data-i18n="exp1.role"></div>
+              </div>
+              <div class="exp-date" data-i18n="exp1.date"></div>
+            </div>
+            <ul class="exp-tasks">
+              <li data-i18n="exp1.t1"></li>
+              <li data-i18n="exp1.t2"></li>
+              <li data-i18n="exp1.t3"></li>
+              <li data-i18n="exp1.t4"></li>
+              <li data-i18n="exp1.t5"></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-dot past"></div>
+          <div class="exp-content">
+            <div class="exp-top">
+              <div>
+                <div class="exp-company">Wingsoft</div>
+                <div class="exp-role" data-i18n="exp2.role"></div>
+              </div>
+              <div class="exp-date" data-i18n="exp2.date"></div>
+            </div>
+            <ul class="exp-tasks">
+              <li data-i18n="exp2.t1"></li>
+              <li data-i18n="exp2.t2"></li>
+              <li data-i18n="exp2.t3"></li>
+              <li data-i18n="exp2.t4"></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-dot past"></div>
+          <div class="exp-content">
+            <div class="exp-top">
+              <div>
+                <div class="exp-company">Stringbin Venezuela</div>
+                <div class="exp-role" data-i18n="exp3.role"></div>
+              </div>
+              <div class="exp-date" data-i18n="exp3.date"></div>
+            </div>
+            <ul class="exp-tasks">
+              <li data-i18n="exp3.t1"></li>
+              <li data-i18n="exp3.t2"></li>
+              <li data-i18n="exp3.t3"></li>
+              <li data-i18n="exp3.t4"></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="cmd-header">
+        <span class="prompt">$</span>
+        <span class="cmd-text">node --print skills.proficiency</span>
+        <span class="cmd-comment" data-i18n="skills.comment"></span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <div class="skill-group-label" data-i18n="skills.g1"></div>
+          <div class="skill-bar">
+            <div class="skill-bar-top"><span class="skill-name">NestJS</span><span class="skill-lvl"
+                data-i18n="lvl.adv"></span></div>
+            <div class="bar-track">
+              <div class="bar-fill green" style="width:90%"></div>
+            </div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-top"><span class="skill-name">Laravel</span><span class="skill-lvl"
+                data-i18n="lvl.adv"></span></div>
+            <div class="bar-track">
+              <div class="bar-fill green" style="width:88%"></div>
+            </div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-top"><span class="skill-name">Django</span><span class="skill-lvl"
+                data-i18n="lvl.mid"></span></div>
+            <div class="bar-track">
+              <div class="bar-fill green" style="width:72%"></div>
+            </div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-top"><span class="skill-name">Python</span><span class="skill-lvl"
+                data-i18n="lvl.adv"></span></div>
+            <div class="bar-track">
+              <div class="bar-fill green" style="width:85%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label" data-i18n="skills.g2"></div>
+          <div class="skill-bar">
+            <div class="skill-bar-top"><span class="skill-name">PostgreSQL</span><span class="skill-lvl"
+                data-i18n="lvl.adv"></span></div>
+            <div class="bar-track">
+              <div class="bar-fill amber" style="width:88%"></div>
+            </div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-top"><span class="skill-name">AWS</span><span class="skill-lvl"
+                data-i18n="lvl.mid"></span></div>
+            <div class="bar-track">
+              <div class="bar-fill amber" style="width:68%"></div>
+            </div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-top"><span class="skill-name">Docker</span><span class="skill-lvl"
+                data-i18n="lvl.mid"></span></div>
+            <div class="bar-track">
+              <div class="bar-fill amber" style="width:65%"></div>
+            </div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-top"><span class="skill-name">Git / GitHub</span><span class="skill-lvl"
+                data-i18n="lvl.adv"></span></div>
+            <div class="bar-track">
+              <div class="bar-fill amber" style="width:90%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label" data-i18n="skills.g3"></div>
+          <div class="skill-bar">
+            <div class="skill-bar-top"><span class="skill-name">ReactJS</span><span class="skill-lvl"
+                data-i18n="lvl.mid"></span></div>
+            <div class="bar-track">
+              <div class="bar-fill cyan" style="width:75%"></div>
+            </div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-top"><span class="skill-name">Next.js</span><span class="skill-lvl"
+                data-i18n="lvl.mid"></span></div>
+            <div class="bar-track">
+              <div class="bar-fill cyan" style="width:72%"></div>
+            </div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-top"><span class="skill-name">TypeScript</span><span class="skill-lvl"
+                data-i18n="lvl.mid"></span></div>
+            <div class="bar-track">
+              <div class="bar-fill cyan" style="width:70%"></div>
+            </div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-top"><span class="skill-name">Chart.js</span><span class="skill-lvl"
+                data-i18n="lvl.adv"></span></div>
+            <div class="bar-track">
+              <div class="bar-fill cyan" style="width:82%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label" data-i18n="skills.g4"></div>
+          <div class="skill-bar">
+            <div class="skill-bar-top"><span class="skill-name">Selenium</span><span class="skill-lvl"
+                data-i18n="lvl.adv"></span></div>
+            <div class="bar-track">
+              <div class="bar-fill purple" style="width:88%"></div>
+            </div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-top"><span class="skill-name">Web Scraping</span><span class="skill-lvl"
+                data-i18n="lvl.adv"></span></div>
+            <div class="bar-track">
+              <div class="bar-fill purple" style="width:85%"></div>
+            </div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-top"><span class="skill-name" data-i18n="skills.bots"></span><span class="skill-lvl"
+                data-i18n="lvl.adv"></span></div>
+            <div class="bar-track">
+              <div class="bar-fill purple" style="width:87%"></div>
+            </div>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-bar-top"><span class="skill-name">RESTful APIs</span><span class="skill-lvl"
+                data-i18n="lvl.adv"></span></div>
+            <div class="bar-track">
+              <div class="bar-fill purple" style="width:92%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="cmd-header">
+        <span class="prompt">$</span>
+        <span class="cmd-text">curl ./contact --links</span>
+        <span class="cmd-comment" data-i18n="contact.comment"></span>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:antoniocortez1497@gmail.com">
+          <div class="contact-icon">📧</div>
+          <div>
+            <div class="contact-lbl">Email</div>
+            <div class="contact-val">antoniocortez1497@gmail.com</div>
+          </div>
         </a>
-    </div>
-  <ul class="nav-links">
-    <li><a href="#about"      data-i18n="nav.about"></a></li>
-    <li><a href="#projects"   data-i18n="nav.projects"></a></li>
-    <li><a href="#experience" data-i18n="nav.experience"></a></li>
-    <li><a href="#skills"     data-i18n="nav.skills"></a></li>
-    <li><a href="#contact"    data-i18n="nav.contact"></a></li>
-  </ul>
-  <div class="nav-right">
-    <div class="nav-status">
-      <div class="status-dot"></div>
-      <span data-i18n="nav.status"></span>
-    </div>
-    <a href="Antonio_Cortez_CV_2026_ES.pdf" download="Antonio_Cortez_CV_2026_ES.pdf" class="cv-btn" id="cvBtn">
-      <span class="cv-icon">📥</span>
-      <span class="cv-text" data-i18n="nav.cv"></span>
-    </a>
-    <button class="lang-btn" id="langBtn" onclick="toggleLang()">
-      <span class="lf" id="lf"></span>
-      <span class="lc" id="lc"></span>
-    </button>
-  </div>
-</nav>
-
-<main>
-
-<!-- HERO -->
-<section id="hero" style="padding:0 2rem;">
-  <div class="hero-inner">
-    <div class="terminal-window">
-      <div class="terminal-bar">
-        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
-        <div class="terminal-title">antonio@dev: ~/portfolio</div>
-      </div>
-      <div class="terminal-body">
-        <div class="t-line d1">
-          <span class="ps1">antonio<span class="at">@</span>dev<span class="at">:</span><span class="path">~</span>$</span>
-          <span class="t-cmd">whoami --verbose</span>
-        </div>
-        <div class="t-line d2"><span class="t-out t-name">Antonio Cortez</span></div>
-        <div class="t-line d3"><span class="t-out t-title" data-i18n="hero.title"></span></div>
-        <div class="t-line d4"><span class="t-out" style="color:var(--text-muted)" data-i18n="hero.location"></span></div>
-        <div class="t-line d5"><div class="t-blank"></div></div>
-        <div class="t-line d6">
-          <span class="ps1">antonio<span class="at">@</span>dev<span class="at">:</span><span class="path">~</span>$</span>
-          <span class="t-cmd">cat ./stack.json</span>
-        </div>
-        <div class="t-line d7">
-          <div class="tag-row">
-            <span class="tag green">NestJS</span><span class="tag green">Laravel</span><span class="tag green">Django</span>
-            <span class="tag amber">PostgreSQL</span><span class="tag amber">AWS</span>
-            <span class="tag cyan">Python</span><span class="tag cyan">Selenium</span>
-            <span class="tag purple">ReactJS</span><span class="tag purple">Next.js</span><span class="tag purple">TypeScript</span>
-          </div>
-        </div>
-        <div class="t-line d8"><div class="t-blank"></div></div>
-        <div class="t-line d9">
-          <span class="ps1">antonio<span class="at">@</span>dev<span class="at">:</span><span class="path">~</span>$</span>
-          <span class="t-cmd">git log --oneline --stat</span>
-        </div>
-        <div class="t-line d10"><span class="t-out" style="color:var(--text-muted)" data-i18n="hero.stat1"></span></div>
-        <div class="t-line d11"><span class="t-out" style="color:var(--text-muted)" data-i18n="hero.stat2"></span></div>
-        <div class="t-line d12">
-          <span class="ps1">antonio<span class="at">@</span>dev<span class="at">:</span><span class="path">~</span>$</span>
-          <span class="cursor-blink"></span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="cmd-header">
-    <span class="prompt">$</span>
-    <span class="cmd-text">cat ./about.json</span>
-    <span class="cmd-comment" data-i18n="about.comment"></span>
-  </div>
-  <div class="about-grid">
-    <div class="code-block">
-      <div><span class="brace">{</span></div>
-      <div class="i"><span class="key">"name"</span><span class="brace">: </span><span class="str">"Antonio Cortez"</span><span class="brace">,</span></div>
-      <div class="i"><span class="key">"role"</span><span class="brace">: </span><span class="str" data-i18n="about.role"></span><span class="brace">,</span></div>
-      <div class="i"><span class="key">"experience"</span><span class="brace">: </span><span class="num">4</span><span class="brace">, </span><span class="cmt" data-i18n="about.years"></span></div>
-      <div class="i"><span class="key">"location"</span><span class="brace">: </span><span class="str" data-i18n="about.location"></span><span class="brace">,</span></div>
-      <div class="i"><span class="key">"languages"</span><span class="brace">: [</span></div>
-      <div class="ii"><span class="str" data-i18n="about.lang1"></span><span class="brace">,</span></div>
-      <div class="ii"><span class="str">"English B2"</span></div>
-      <div class="i"><span class="brace">],</span></div>
-      <div class="i"><span class="key">"available"</span><span class="brace">: </span><span class="kw">true</span></div>
-      <div><span class="brace">}</span></div>
-    </div>
-    <div class="code-block">
-      <div><span class="cmt" data-i18n="about.specialties"></span></div>
-      <div class="i"><span class="fn">backend_architecture</span><span class="brace">()</span></div>
-      <div class="i"><span class="fn">api_integration</span><span class="brace">(</span><span class="str">"RESTful"</span><span class="brace">)</span></div>
-      <div class="i"><span class="fn">process_automation</span><span class="brace">()</span></div>
-      <div class="i"><span class="fn">db_optimization</span><span class="brace">(</span><span class="str">"PostgreSQL"</span><span class="brace">)</span></div>
-      <div class="i"><span class="fn">messaging_bots</span><span class="brace">()</span></div>
-      <div style="height:10px"></div>
-      <div><span class="cmt" data-i18n="about.methodologies"></span></div>
-      <div class="i"><span class="fn">scrum</span><span class="brace">(</span><span class="str">"certified"</span><span class="brace">)</span></div>
-      <div class="i"><span class="fn">distributed_teams</span><span class="brace">()</span></div>
-      <div class="i"><span class="fn">ci_cd_workflows</span><span class="brace">()</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="cmd-header">
-    <span class="prompt">$</span>
-    <span class="cmd-text">ls -la ./projects/</span>
-    <span class="cmd-comment" data-i18n="projects.comment"></span>
-  </div>
-  <div class="projects-list">
-
-    <div class="project-card p-green">
-      <div class="project-header">
-        <div>
-          <div class="project-num">01 / Wingsoft</div>
-          <div class="project-name" data-i18n="p1.name"></div>
-          <div class="project-company" data-i18n="p1.sub"></div>
-        </div>
-        <div class="project-metric">
-          <div class="metric-val green">500+</div>
-          <div class="metric-lbl" data-i18n="p1.metric"></div>
-        </div>
-      </div>
-      <p class="project-desc" data-i18n="p1.desc"></p>
-      <div class="project-stack">
-        <span class="stack-item">NextJS</span><span class="stack-item">ReactJS</span><span class="stack-item">Chart.js</span><span class="stack-item">PostgreSQL</span><span class="stack-item">TypeScript</span>
-      </div>
-    </div>
-
-    <div class="project-card p-amber">
-      <div class="project-header">
-        <div>
-          <div class="project-num">02 / Celucenter</div>
-          <div class="project-name" data-i18n="p2.name"></div>
-          <div class="project-company" data-i18n="p2.sub"></div>
-        </div>
-        <div class="project-metric">
-          <div class="metric-val amber">10K+</div>
-          <div class="metric-lbl" data-i18n="p2.metric"></div>
-        </div>
-      </div>
-      <p class="project-desc" data-i18n="p2.desc"></p>
-      <div class="project-stack">
-        <span class="stack-item">Python</span><span class="stack-item">Selenium</span><span class="stack-item">AWS</span><span class="stack-item">PostgreSQL</span><span class="stack-item">Bots</span>
-      </div>
-    </div>
-
-    <div class="project-card p-cyan">
-      <div class="project-header">
-        <div>
-          <div class="project-num">03 / Celucenter</div>
-          <div class="project-name" data-i18n="p3.name"></div>
-          <div class="project-company" data-i18n="p3.sub"></div>
-        </div>
-        <div class="project-metric">
-          <div class="metric-val cyan">-30%</div>
-          <div class="metric-lbl" data-i18n="p3.metric"></div>
-        </div>
-      </div>
-      <p class="project-desc" data-i18n="p3.desc"></p>
-      <div class="project-stack">
-        <span class="stack-item">Python</span><span class="stack-item">RESTful APIs</span><span class="stack-item">PostgreSQL</span><span class="stack-item">SCRUM</span>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="cmd-header">
-    <span class="prompt">$</span>
-    <span class="cmd-text">git log --reverse ./career</span>
-    <span class="cmd-comment" data-i18n="exp.comment"></span>
-  </div>
-  <div class="timeline">
-
-    <div class="exp-item">
-      <div class="exp-dot"></div>
-      <div class="exp-content">
-        <div class="exp-top">
+        <a class="contact-card" href="https://github.com/coxxio" target="_blank" rel="noopener">
+          <div class="contact-icon" style="font-size:18px">GH</div>
           <div>
-            <div class="exp-company">Celucenter</div>
-            <div class="exp-role" data-i18n="exp1.role"></div>
+            <div class="contact-lbl">GitHub</div>
+            <div class="contact-val">github.com/coxxio</div>
           </div>
-          <div class="exp-date" data-i18n="exp1.date"></div>
-        </div>
-        <ul class="exp-tasks">
-          <li data-i18n="exp1.t1"></li>
-          <li data-i18n="exp1.t2"></li>
-          <li data-i18n="exp1.t3"></li>
-          <li data-i18n="exp1.t4"></li>
-          <li data-i18n="exp1.t5"></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-dot past"></div>
-      <div class="exp-content">
-        <div class="exp-top">
+        </a>
+        <a class="contact-card" href="https://gitlab.com/coxxio" target="_blank" rel="noopener">
+          <div class="contact-icon" style="font-size:18px">GL</div>
           <div>
-            <div class="exp-company">Wingsoft</div>
-            <div class="exp-role" data-i18n="exp2.role"></div>
+            <div class="contact-lbl">GitLab</div>
+            <div class="contact-val">gitlab.com/coxxio</div>
           </div>
-          <div class="exp-date" data-i18n="exp2.date"></div>
-        </div>
-        <ul class="exp-tasks">
-          <li data-i18n="exp2.t1"></li>
-          <li data-i18n="exp2.t2"></li>
-          <li data-i18n="exp2.t3"></li>
-          <li data-i18n="exp2.t4"></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-dot past"></div>
-      <div class="exp-content">
-        <div class="exp-top">
+        </a>
+        <div class="contact-card" style="cursor:default;">
+          <div class="contact-icon">🌍</div>
           <div>
-            <div class="exp-company">Stringbin Venezuela</div>
-            <div class="exp-role" data-i18n="exp3.role"></div>
+            <div class="contact-lbl" data-i18n="contact.avail.lbl"></div>
+            <div class="contact-val" style="color:var(--green)" data-i18n="contact.avail.val"></div>
           </div>
-          <div class="exp-date" data-i18n="exp3.date"></div>
         </div>
-        <ul class="exp-tasks">
-          <li data-i18n="exp3.t1"></li>
-          <li data-i18n="exp3.t2"></li>
-          <li data-i18n="exp3.t3"></li>
-          <li data-i18n="exp3.t4"></li>
-        </ul>
       </div>
-    </div>
+    </section>
 
-  </div>
-</section>
+    <footer>
+      <span>~/portfolio</span> · <span data-i18n="footer.made"></span> · Antonio Cortez © 2025
+    </footer>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="cmd-header">
-    <span class="prompt">$</span>
-    <span class="cmd-text">node --print skills.proficiency</span>
-    <span class="cmd-comment" data-i18n="skills.comment"></span>
-  </div>
-  <div class="skills-grid">
-    <div class="skill-group">
-      <div class="skill-group-label" data-i18n="skills.g1"></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">NestJS</span><span class="skill-lvl" data-i18n="lvl.adv"></span></div><div class="bar-track"><div class="bar-fill green" style="width:90%"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">Laravel</span><span class="skill-lvl" data-i18n="lvl.adv"></span></div><div class="bar-track"><div class="bar-fill green" style="width:88%"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">Django</span><span class="skill-lvl" data-i18n="lvl.mid"></span></div><div class="bar-track"><div class="bar-fill green" style="width:72%"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">Python</span><span class="skill-lvl" data-i18n="lvl.adv"></span></div><div class="bar-track"><div class="bar-fill green" style="width:85%"></div></div></div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-label" data-i18n="skills.g2"></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">PostgreSQL</span><span class="skill-lvl" data-i18n="lvl.adv"></span></div><div class="bar-track"><div class="bar-fill amber" style="width:88%"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">AWS</span><span class="skill-lvl" data-i18n="lvl.mid"></span></div><div class="bar-track"><div class="bar-fill amber" style="width:68%"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">Docker</span><span class="skill-lvl" data-i18n="lvl.mid"></span></div><div class="bar-track"><div class="bar-fill amber" style="width:65%"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">Git / GitHub</span><span class="skill-lvl" data-i18n="lvl.adv"></span></div><div class="bar-track"><div class="bar-fill amber" style="width:90%"></div></div></div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-label" data-i18n="skills.g3"></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">ReactJS</span><span class="skill-lvl" data-i18n="lvl.mid"></span></div><div class="bar-track"><div class="bar-fill cyan" style="width:75%"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">Next.js</span><span class="skill-lvl" data-i18n="lvl.mid"></span></div><div class="bar-track"><div class="bar-fill cyan" style="width:72%"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">TypeScript</span><span class="skill-lvl" data-i18n="lvl.mid"></span></div><div class="bar-track"><div class="bar-fill cyan" style="width:70%"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">Chart.js</span><span class="skill-lvl" data-i18n="lvl.adv"></span></div><div class="bar-track"><div class="bar-fill cyan" style="width:82%"></div></div></div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-label" data-i18n="skills.g4"></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">Selenium</span><span class="skill-lvl" data-i18n="lvl.adv"></span></div><div class="bar-track"><div class="bar-fill purple" style="width:88%"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">Web Scraping</span><span class="skill-lvl" data-i18n="lvl.adv"></span></div><div class="bar-track"><div class="bar-fill purple" style="width:85%"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name" data-i18n="skills.bots"></span><span class="skill-lvl" data-i18n="lvl.adv"></span></div><div class="bar-track"><div class="bar-fill purple" style="width:87%"></div></div></div>
-      <div class="skill-bar"><div class="skill-bar-top"><span class="skill-name">RESTful APIs</span><span class="skill-lvl" data-i18n="lvl.adv"></span></div><div class="bar-track"><div class="bar-fill purple" style="width:92%"></div></div></div>
-    </div>
-  </div>
-</section>
+  </main>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="cmd-header">
-    <span class="prompt">$</span>
-    <span class="cmd-text">curl ./contact --links</span>
-    <span class="cmd-comment" data-i18n="contact.comment"></span>
-  </div>
-  <div class="contact-grid">
-    <a class="contact-card" href="mailto:antoniocortez1497@gmail.com">
-      <div class="contact-icon">📧</div>
-      <div><div class="contact-lbl">Email</div><div class="contact-val">antoniocortez1497@gmail.com</div></div>
-    </a>
-    <a class="contact-card" href="https://github.com/coxxio" target="_blank" rel="noopener">
-      <div class="contact-icon" style="font-size:18px">GH</div>
-      <div><div class="contact-lbl">GitHub</div><div class="contact-val">github.com/coxxio</div></div>
-    </a>
-    <a class="contact-card" href="https://gitlab.com/coxxio" target="_blank" rel="noopener">
-      <div class="contact-icon" style="font-size:18px">GL</div>
-      <div><div class="contact-lbl">GitLab</div><div class="contact-val">gitlab.com/coxxio</div></div>
-    </a>
-    <div class="contact-card" style="cursor:default;">
-      <div class="contact-icon">🌍</div>
-      <div>
-        <div class="contact-lbl" data-i18n="contact.avail.lbl"></div>
-        <div class="contact-val" style="color:var(--green)" data-i18n="contact.avail.val"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span>~/portfolio</span> · <span data-i18n="footer.made"></span> · Antonio Cortez © 2025
-</footer>
-
-</main>
-
-<script>
-// ─── TRANSLATIONS ─────────────────────────────────────────────────────────────
-const T = {
-  en: {
-    "nav.about":"about","nav.projects":"projects","nav.experience":"experience","nav.skills":"skills","nav.contact":"contact",
-    "nav.status":"available · remote",
-    "nav.cv":"download cv",
-    "hero.title":"Fullstack Developer · Semisenior",
-    "hero.location":"📍 Venezuela · Open to remote work globally",
-    "hero.stat1":"4 years of Fullstack development experience",
-    "hero.stat2":"500+ users impacted · 30% reduction in operational time",
-    "hero.cv.ready":">> CV prepared successfully. Click below to download:",
-    "hero.cv.btn":"Antonio_Cortez_CV_2026_EN.pdf",
-    "about.comment":"# professional profile",
-    "about.role":'"Fullstack Developer Semisenior"',
-    "about.years":"// years",
-    "about.location":'"Venezuela (remote)"',
-    "about.lang1":'"Spanish (native)"',
-    "about.specialties":"// specialties",
-    "about.methodologies":"// methodologies",
-    "projects.comment":"# featured achievements",
-    "p1.name":"Data Visualization Module",
-    "p1.sub":"Customizable charting system for surveys",
-    "p1.metric":"active users",
-    "p1.desc":"Designed and implemented a module with 18 distinct chart types, capable of interpreting over 30 question types. Allows users to dynamically analyze survey results with customizable configuration per client.",
-    "p2.name":"High-Volume Automation Bot",
-    "p2.sub":"Mass processing of Telcel chips",
-    "p2.metric":"records/day",
-    "p2.desc":"Built an automated system to process thousands of daily Telcel chip records, integrated with intelligent messaging bots using keyword filtering and automatic flow redirection. Integration with ecommerce platforms: Amazon, Liverpool and Walmart.",
-    "p3.name":"Business Process Automation",
-    "p3.sub":"RESTful APIs for operational workflows",
-    "p3.metric":"operational time",
-    "p3.desc":"Developed and integrated RESTful APIs that automated manual workflows in clients' internal processes. The solution reduced operation time by 30%, with significant improvements in load times and overall operational efficiency.",
-    "exp.comment":"# work history",
-    "exp1.role":"Fullstack Developer · Remote","exp1.date":"April 2024 — March 2026",
-    "exp1.t1":"Scalable backend solutions with Typescript and PostgreSQL",
-    "exp1.t2":"Python/Selenium automation bot for thousands of daily Telcel records",
-    "exp1.t3":"Multiple messaging bots with intelligent keyword filtering",
-    "exp1.t4":"Ecommerce integration: Amazon, Liverpool, Walmart",
-    "exp1.t5":"RESTful APIs for internal/external processes + AWS integration",
-    "exp2.role":"Full Stack Developer · Remote","exp2.date":"Jan 2023 — Jan 2024",
-    "exp2.t1":"Full development with Laravel, ReactJS and PostgreSQL",
-    "exp2.t2":"18 customizable chart types for survey analysis (500+ users)",
-    "exp2.t3":"Backend performance optimization with notable load time improvements",
-    "exp2.t4":"Agile teams with SCRUM methodology · 30+ question types supported",
-    "exp3.role":"Backend Developer · On-site/Remote","exp3.date":"Oct 2021 — Nov 2022",
-    "exp3.t1":"Custom ecommerce applications with Laravel and Next.js",
-    "exp3.t2":"Complex database architectures (20-30 tables) with PostgreSQL",
-    "exp3.t3":"Version control best practices and technical documentation",
-    "exp3.t4":"Robust backend solutions with Django and Laravel",
-    "skills.comment":"# proficiency level",
-    "skills.g1":"// Backend &amp; Frameworks","skills.g2":"// Databases &amp; Cloud",
-    "skills.g3":"// Frontend","skills.g4":"// Automation &amp; Bots",
-    "skills.bots":"Messaging Bots",
-    "lvl.adv":"Advanced","lvl.mid":"Intermediate",
-    "contact.comment":"# let's connect",
-    "contact.avail.lbl":"Availability",
-    "contact.avail.val":"Remote · Full-time / Part-time",
-    "footer.made":"Made with HTML, CSS &amp; lots of coffee ☕"
-  },
-  es: {
-    "nav.about":"sobre mí","nav.projects":"proyectos","nav.experience":"experiencia","nav.skills":"habilidades","nav.contact":"contacto",
-    "nav.status":"disponible · remoto",
-    "nav.cv":"descargar cv",
-    "hero.title":"Desarrollador Fullstack · Semisenior",
-    "hero.location":"📍 Venezuela · Disponible para trabajo remoto global",
-    "hero.stat1":"4 años de experiencia en desarrollo Fullstack",
-    "hero.stat2":"500+ usuarios impactados · 30% reducción en tiempos operativos",
-    "hero.cv.ready":">> CV preparado con éxito. Haz clic abajo para descargar:",
-    "hero.cv.btn":"Antonio_Cortez_CV_2026_ES.pdf",
-    "about.comment":"# perfil profesional",
-    "about.role":'"Desarrollador Fullstack Semisenior"',
-    "about.years":"// años",
-    "about.location":'"Venezuela (remoto)"',
-    "about.lang1":'"Español (nativo)"',
-    "about.specialties":"// especialidades",
-    "about.methodologies":"// metodologías",
-    "projects.comment":"# logros destacados",
-    "p1.name":"Módulo de Visualización de Datos",
-    "p1.sub":"Sistema de gráficas personalizables para encuestas",
-    "p1.metric":"usuarios activos",
-    "p1.desc":"Diseñé e implementé un modulo de visualización con 18 tipos distintos de gráficas, capaz de interpretar más de 30 tipos de preguntas. Permite a los usuarios analizar resultados de encuestas de forma dinámica e interactiva, con configuración personalizable por cliente.",
-    "p2.name":"Bot de Automatización de Alto Volumen",
-    "p2.sub":"Procesamiento masivo de chips Telcel",
-    "p2.metric":"registros/día",
-    "p2.desc":"Creé un sistema automatizado para procesar miles de registros diarios de chips Telcel, integrado con bots de mensajería inteligentes que utilizan filtrado por palabras clave y redirección automática de flujos. Integración con plataformas de ecommerce: Amazon, Liverpool y Walmart.",
-    "p3.name":"Automatización de Procesos Empresariales",
-    "p3.sub":"APIs RESTful para flujos operativos",
-    "p3.metric":"tiempo operativo",
-    "p3.desc":"Desarrollé e integré APIs RESTful que automatizaron flujos de trabajo manuales en los procesos internos de los clientes. La solución redujo el tiempo de operación en un 30%, con mejoras significativas en tiempos de carga y eficiencia operativa global.",
-    "exp.comment":"# historial profesional",
-    "exp1.role":"Desarrollador Fullstack · Remoto","exp1.date":"Abril 2024 — Marzo 2026",
-    "exp1.t1":"Soluciones backend escalables con Typescript y PostgreSQL",
-    "exp1.t2":"Bot automatizado Python/Selenium para miles de registros Telcel diarios",
-    "exp1.t3":"Múltiples bots de mensajería con filtrado inteligente por palabras clave",
-    "exp1.t4":"Integración de ecommerce: Amazon, Liverpool, Walmart",
-    "exp1.t5":"APIs RESTful para procesos internos y externos + integración AWS",
-    "exp2.role":"Desarrollador Full Stack · Remoto","exp2.date":"Ene 2023 — Ene 2024",
-    "exp2.t1":"Desarrollo completo con Laravel, ReactJS y PostgreSQL",
-    "exp2.t2":"18 tipos de gráficas personalizables para análisis de encuestas (500+ usuarios)",
-    "exp2.t3":"Optimización de rendimiento backend con mejoras notables en tiempos de carga",
-    "exp2.t4":"Equipos ágiles con metodología SCRUM · 30+ tipos de preguntas soportados",
-    "exp3.role":"Desarrollador Backend · Presencial/Remoto","exp3.date":"Oct 2021 — Nov 2022",
-    "exp3.t1":"Aplicaciones ecommerce personalizadas con Laravel y Next.js",
-    "exp3.t2":"Arquitecturas de bases de datos complejas (20-30 tablas) con PostgreSQL",
-    "exp3.t3":"Buenas prácticas de control de versiones y documentación técnica",
-    "exp3.t4":"Soluciones backend robustas con Django y Laravel",
-    "skills.comment":"# nivel de dominio",
-    "skills.g1":"// Backend &amp; Frameworks","skills.g2":"// Bases de Datos &amp; Cloud",
-    "skills.g3":"// Frontend","skills.g4":"// Automatización &amp; Bots",
-    "skills.bots":"Bots Mensajería",
-    "lvl.adv":"Avanzado","lvl.mid":"Intermedio",
-    "contact.comment":"# conectemos",
-    "contact.avail.lbl":"Disponibilidad",
-    "contact.avail.val":"Remoto · Full-time / Part-time",
-    "footer.made":"Hecho con HTML, CSS &amp; mucho café ☕"
-  }
-};
-
-// ─── CORE ─────────────────────────────────────────────────────────────────────
-let lang = localStorage.getItem('portfolio-lang') || 'en';
-
-function applyLang(l) {
-  const d = T[l];
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const v = d[el.getAttribute('data-i18n')];
-    if (v !== undefined) el.innerHTML = v;
-  });
-  document.documentElement.lang = l;
-  document.getElementById('lf').textContent = l === 'en' ? '🇬🇧' : '🇪🇸';
-  document.getElementById('lc').textContent  = l === 'en' ? 'EN' : 'ES';
-
-  // Dynamically set active CV PDF download file path
-  const cvFile = l === 'en' ? 'Antonio_Cortez_CV_2026_EN.pdf' : 'Antonio_Cortez_CV_2026_ES.pdf';
-  const cvBtn = document.getElementById('cvBtn');
-  if (cvBtn) {
-    cvBtn.setAttribute('href', cvFile);
-    cvBtn.setAttribute('download', cvFile);
-  }
-  const termCvBtn = document.querySelector('.terminal-cv-btn');
-  if (termCvBtn) {
-    termCvBtn.setAttribute('href', cvFile);
-    termCvBtn.setAttribute('download', cvFile);
-  }
-
-  // update title tag for SEO
-  document.title = l === 'en'
-    ? 'Antonio Cortez — Fullstack Developer'
-    : 'Antonio Cortez — Desarrollador Fullstack';
-}
-
-function toggleLang() {
-  lang = lang === 'en' ? 'es' : 'en';
-  localStorage.setItem('portfolio-lang', lang);
-  applyLang(lang);
-}
-
-applyLang(lang);
-
-// ─── SKILL BARS ───────────────────────────────────────────────────────────────
-const barObs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('animate'), 100); });
-}, { threshold: 0.2 });
-document.querySelectorAll('.bar-fill').forEach(b => barObs.observe(b));
-
-// ─── ACTIVE NAV ───────────────────────────────────────────────────────────────
-const navLinks = document.querySelectorAll('.nav-links a');
-new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      navLinks.forEach(l => l.style.color = '');
-      const a = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
-      if (a) a.style.color = 'var(--green)';
-    }
-  });
-}, { threshold: 0.5 }).observe;
-document.querySelectorAll('section[id]').forEach(s =>
-  new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        navLinks.forEach(l => l.style.color = '');
-        const a = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
-        if (a) a.style.color = 'var(--green)';
+  <script>
+    // ─── TRANSLATIONS ─────────────────────────────────────────────────────────────
+    const T = {
+      en: {
+        "nav.about": "about", "nav.projects": "projects","nav.achievements": "achievements", "nav.experience": "experience", "nav.skills": "skills", "nav.contact": "contact",
+        "nav.status": "available · remote",
+        "nav.cv": "download cv",
+        "hero.title": "Fullstack Developer · Semisenior",
+        "hero.location": "📍 Venezuela · Open to remote work globally",
+        "hero.stat1": "4 years of Fullstack development experience",
+        "hero.stat2": "500+ users impacted · 30% reduction in operational time",
+        "hero.cv.ready": ">> CV prepared successfully. Click below to download:",
+        "hero.cv.btn": "Antonio_Cortez_CV_2026_EN.pdf",
+        "about.comment": "# professional profile",
+        "about.role": '"Fullstack Developer Semisenior"',
+        "about.years": "// years",
+        "about.location": '"Venezuela (remote)"',
+        "about.lang1": '"Spanish (native)"',
+        "about.specialties": "// specialties",
+        "about.methodologies": "// methodologies",
+        "projects.comment": "Personal projects",
+        "achievements.comment": "Achievements",
+        "p1.name": "Data Visualization Module",
+        "p1.sub": "Customizable charting system for surveys",
+        "p1.metric": "active users",
+        "p1.desc": "Designed and implemented a module with 18 distinct chart types, capable of interpreting over 30 question types. Allows users to dynamically analyze survey results with customizable configuration per client.",
+        "p2.name": "High-Volume Automation Bot",
+        "p2.sub": "Mass processing of Telcel chips",
+        "p2.metric": "records/day",
+        "p2.desc": "Built an automated system to process thousands of daily Telcel chip records, integrated with intelligent messaging bots using keyword filtering and automatic flow redirection. Integration with ecommerce platforms: Amazon, Liverpool and Walmart.",
+        "p3.name": "Business Process Automation",
+        "p3.sub": "RESTful APIs for operational workflows",
+        "p3.metric": "operational time",
+        "p3.desc": "Developed and integrated RESTful APIs that automated manual workflows in clients' internal processes. The solution reduced operation time by 30%, with significant improvements in load times and overall operational efficiency.",
+        "p4.name": "Financial Dashboard",
+        "p4.sub": "Interactive income & expense tracker with dynamic charts",
+        "p4.metric": "chart views",
+        "p4.desc": "Web app that visualizes monthly and annual income and expenses, broken down by category. Features interactive charts that switch between multiple visualization types — bar, line, pie and more — built to showcase advanced data visualization skills with Recharts and Zustand for state management.",
+        "p4.live": "Live demo",
+        "exp.comment": "# work history",
+        "exp1.role": "Fullstack Developer · Remote", "exp1.date": "April 2024 — March 2026",
+        "exp1.t1": "Scalable backend solutions with Typescript and PostgreSQL",
+        "exp1.t2": "Python/Selenium automation bot for thousands of daily Telcel records",
+        "exp1.t3": "Multiple messaging bots with intelligent keyword filtering",
+        "exp1.t4": "Ecommerce integration: Amazon, Liverpool, Walmart",
+        "exp1.t5": "RESTful APIs for internal/external processes + AWS integration",
+        "exp2.role": "Full Stack Developer · Remote", "exp2.date": "Jan 2023 — Jan 2024",
+        "exp2.t1": "Full development with Laravel, ReactJS and PostgreSQL",
+        "exp2.t2": "18 customizable chart types for survey analysis (500+ users)",
+        "exp2.t3": "Backend performance optimization with notable load time improvements",
+        "exp2.t4": "Agile teams with SCRUM methodology · 30+ question types supported",
+        "exp3.role": "Backend Developer · On-site/Remote", "exp3.date": "Oct 2021 — Nov 2022",
+        "exp3.t1": "Custom ecommerce applications with Laravel and Next.js",
+        "exp3.t2": "Complex database architectures (20-30 tables) with PostgreSQL",
+        "exp3.t3": "Version control best practices and technical documentation",
+        "exp3.t4": "Robust backend solutions with Django and Laravel",
+        "skills.comment": "# proficiency level",
+        "skills.g1": "// Backend &amp; Frameworks", "skills.g2": "// Databases &amp; Cloud",
+        "skills.g3": "// Frontend", "skills.g4": "// Automation &amp; Bots",
+        "skills.bots": "Messaging Bots",
+        "lvl.adv": "Advanced", "lvl.mid": "Intermediate",
+        "contact.comment": "# let's connect",
+        "contact.avail.lbl": "Availability",
+        "contact.avail.val": "Remote · Full-time / Part-time",
+        "footer.made": "Made with HTML, CSS &amp; lots of coffee ☕"
+      },
+      es: {
+        "nav.about": "sobre mí", "nav.projects": "proyectos","nav.achievements": "logros", "nav.experience": "experiencia", "nav.skills": "habilidades", "nav.contact": "contacto",
+        "nav.status": "disponible · remoto",
+        "nav.cv": "descargar cv",
+        "hero.title": "Desarrollador Fullstack · Semisenior",
+        "hero.location": "📍 Venezuela · Disponible para trabajo remoto global",
+        "hero.stat1": "4 años de experiencia en desarrollo Fullstack",
+        "hero.stat2": "500+ usuarios impactados · 30% reducción en tiempos operativos",
+        "hero.cv.ready": ">> CV preparado con éxito. Haz clic abajo para descargar:",
+        "hero.cv.btn": "Antonio_Cortez_CV_2026_ES.pdf",
+        "about.comment": "# perfil profesional",
+        "about.role": '"Desarrollador Fullstack Semisenior"',
+        "about.years": "// años",
+        "about.location": '"Venezuela (remoto)"',
+        "about.lang1": '"Español (nativo)"',
+        "about.specialties": "// especialidades",
+        "about.methodologies": "// metodologías",
+        "projects.comment": "Proyectos personales",
+        "achievements.comment": "Logros",
+        "p1.name": "Módulo de Visualización de Datos",
+        "p1.sub": "Sistema de gráficas personalizables para encuestas",
+        "p1.metric": "usuarios activos",
+        "p1.desc": "Diseñé e implementé un modulo de visualización con 18 tipos distintos de gráficas, capaz de interpretar más de 30 tipos de preguntas. Permite a los usuarios analizar resultados de encuestas de forma dinámica e interactiva, con configuración personalizable por cliente.",
+        "p2.name": "Bot de Automatización de Alto Volumen",
+        "p2.sub": "Procesamiento masivo de chips Telcel",
+        "p2.metric": "registros/día",
+        "p2.desc": "Creé un sistema automatizado para procesar miles de registros diarios de chips Telcel, integrado con bots de mensajería inteligentes que utilizan filtrado por palabras clave y redirección automática de flujos. Integración con plataformas de ecommerce: Amazon, Liverpool y Walmart.",
+        "p3.name": "Automatización de Procesos Empresariales",
+        "p3.sub": "APIs RESTful para flujos operativos",
+        "p3.metric": "tiempo operativo",
+        "p3.desc": "Desarrollé e integré APIs RESTful que automatizaron flujos de trabajo manuales en los procesos internos de los clientes. La solución redujo el tiempo de operación en un 30%, con mejoras significativas en tiempos de carga y eficiencia operativa global.",
+        "p4.name": "Financial Dashboard",
+        "p4.sub": "Tracker de ingresos y egresos con gráficas dinámicas",
+        "p4.metric": "vistas de gráficas",
+        "p4.desc": "Aplicación web que visualiza ingresos y egresos de forma mensual y anual, divididos por categorías. Incluye gráficas interactivas que cambian entre múltiples tipos de visualización — barras, líneas, torta y más — construida para demostrar habilidades avanzadas en visualización de datos con Recharts y Zustand para gestión de estado.",
+        "p4.live": "Ver demo",
+        "exp.comment": "# historial profesional",
+        "exp1.role": "Desarrollador Fullstack · Remoto", "exp1.date": "Abril 2024 — Marzo 2026",
+        "exp1.t1": "Soluciones backend escalables con Typescript y PostgreSQL",
+        "exp1.t2": "Bot automatizado Python/Selenium para miles de registros Telcel diarios",
+        "exp1.t3": "Múltiples bots de mensajería con filtrado inteligente por palabras clave",
+        "exp1.t4": "Integración de ecommerce: Amazon, Liverpool, Walmart",
+        "exp1.t5": "APIs RESTful para procesos internos y externos + integración AWS",
+        "exp2.role": "Desarrollador Full Stack · Remoto", "exp2.date": "Ene 2023 — Ene 2024",
+        "exp2.t1": "Desarrollo completo con Laravel, ReactJS y PostgreSQL",
+        "exp2.t2": "18 tipos de gráficas personalizables para análisis de encuestas (500+ usuarios)",
+        "exp2.t3": "Optimización de rendimiento backend con mejoras notables en tiempos de carga",
+        "exp2.t4": "Equipos ágiles con metodología SCRUM · 30+ tipos de preguntas soportados",
+        "exp3.role": "Desarrollador Backend · Presencial/Remoto", "exp3.date": "Oct 2021 — Nov 2022",
+        "exp3.t1": "Aplicaciones ecommerce personalizadas con Laravel y Next.js",
+        "exp3.t2": "Arquitecturas de bases de datos complejas (20-30 tablas) con PostgreSQL",
+        "exp3.t3": "Buenas prácticas de control de versiones y documentación técnica",
+        "exp3.t4": "Soluciones backend robustas con Django y Laravel",
+        "skills.comment": "# nivel de dominio",
+        "skills.g1": "// Backend &amp; Frameworks", "skills.g2": "// Bases de Datos &amp; Cloud",
+        "skills.g3": "// Frontend", "skills.g4": "// Automatización &amp; Bots",
+        "skills.bots": "Bots Mensajería",
+        "lvl.adv": "Avanzado", "lvl.mid": "Intermedio",
+        "contact.comment": "# conectemos",
+        "contact.avail.lbl": "Disponibilidad",
+        "contact.avail.val": "Remoto · Full-time / Part-time",
+        "footer.made": "Hecho con HTML, CSS &amp; mucho café ☕"
       }
-    });
-  }, { threshold: 0.5 }).observe(s)
-);
-</script>
+    };
+
+    // ─── CORE ─────────────────────────────────────────────────────────────────────
+    let lang = localStorage.getItem('portfolio-lang') || 'en';
+
+    function applyLang(l) {
+      const d = T[l];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const v = d[el.getAttribute('data-i18n')];
+        if (v !== undefined) el.innerHTML = v;
+      });
+      document.documentElement.lang = l;
+      document.getElementById('lf').textContent = l === 'en' ? '🇬🇧' : '🇪🇸';
+      document.getElementById('lc').textContent = l === 'en' ? 'EN' : 'ES';
+
+      // Dynamically set active CV PDF download file path
+      const cvFile = l === 'en' ? 'Antonio_Cortez_CV_2026_EN.pdf' : 'Antonio_Cortez_CV_2026_ES.pdf';
+      const cvBtn = document.getElementById('cvBtn');
+      if (cvBtn) {
+        cvBtn.setAttribute('href', cvFile);
+        cvBtn.setAttribute('download', cvFile);
+      }
+      const termCvBtn = document.querySelector('.terminal-cv-btn');
+      if (termCvBtn) {
+        termCvBtn.setAttribute('href', cvFile);
+        termCvBtn.setAttribute('download', cvFile);
+      }
+
+      // update title tag for SEO
+      document.title = l === 'en'
+        ? 'Antonio Cortez — Fullstack Developer'
+        : 'Antonio Cortez — Desarrollador Fullstack';
+    }
+
+    function toggleLang() {
+      lang = lang === 'en' ? 'es' : 'en';
+      localStorage.setItem('portfolio-lang', lang);
+      applyLang(lang);
+    }
+
+    applyLang(lang);
+
+    // ─── SKILL BARS ───────────────────────────────────────────────────────────────
+    const barObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('animate'), 100); });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.bar-fill').forEach(b => barObs.observe(b));
+
+    // ─── ACTIVE NAV ───────────────────────────────────────────────────────────────
+    const navLinks = document.querySelectorAll('.nav-links a');
+    new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(l => l.style.color = '');
+          const a = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+          if (a) a.style.color = 'var(--green)';
+        }
+      });
+    }, { threshold: 0.5 }).observe;
+    document.querySelectorAll('section[id]').forEach(s =>
+      new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            navLinks.forEach(l => l.style.color = '');
+            const a = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+            if (a) a.style.color = 'var(--green)';
+          }
+        });
+      }, { threshold: 0.5 }).observe(s)
+    );
+  </script>
 </body>
 </html>
